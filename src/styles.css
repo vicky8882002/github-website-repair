@@ -225,3 +225,7 @@
     animation: none !important;
   }
 }
+
+:root { --google-button-bg: #FFFFFF; --google-button-border: #747775; --google-button-text: #1F1F1F; }
+.dark { --google-button-bg: #131314; --google-button-border: #8E918F; --google-button-text: #E3E3E3; }
+.google-sign-in { background: var(--google-button-bg); border: 1px solid var(--google-button-border); color: var(--google-button-text); font-family: "Google Sans", var(--font-sans); font-size: 14px; line-height: 20px; gap: 10px; padding-inline: 12px; }

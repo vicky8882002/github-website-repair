@@ -1,5 +1,9 @@
 import {useEffect, useState, type FormEvent} from 'react';
 import {CheckCircle2, LogOut, Mail, Package, ShieldCheck, User} from 'lucide-react';
+import {Authenticator} from './Authenticator';
+import {SocialSignIn} from './SocialSignIn';
+import {INITIAL_AUTH_OPTIONS, type PublicAuthOptions} from '@/lib/authOptions';
+import {Button} from '@/components/ui/button';
 import {supabase} from '@/integrations/supabase/client';
 import type {CurrencyCode, CustomerProfile, Order} from '@/lib/storeTypes';
 import {formatCurrency} from '@/lib/storeTypes';
@@ -19,6 +23,7 @@ export function CustomerAccountPage({
   onProfileChange,
   onBackHome,
 }: CustomerAccountPageProps) {
+  const [authOptions, setAuthOptions] = useState<PublicAuthOptions>(INITIAL_AUTH_OPTIONS);
   const [tab, setTab] = useState<AuthTab>('login');
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -35,9 +40,9 @@ export function CustomerAccountPage({
   const loadSessionAndOrders = async () => {
     setLoading(true);
     const {
-      data: {session},
-    } = await supabase.auth.getSession();
-    if (!session?.user) {
+      data: {user},
+    } = await supabase.auth.getUser();
+    if (!user) {
       setProfile(null);
       setOrders([]);
       onProfileChange?.(null);
@@ -45,7 +50,6 @@ export function CustomerAccountPage({
       return;
     }
 
-    const user = session.user;
     const {data: profRow} = await supabase
       .from('profiles')
       .select('*')
@@ -104,10 +108,10 @@ export function CustomerAccountPage({
 
   useEffect(() => {
     void loadSessionAndOrders();
-    const {data: listener} = supabase.auth.onAuthStateChange(() => {
-      void loadSessionAndOrders();
-    });
-    return () => listener.subscription.unsubscribe();
+    void fetch('/api/storefront/config').then(r => r.json()).then(cfg => { if (cfg.auth) setAuthOptions(cfg.auth); });
+    const changed = () => { void loadSessionAndOrders(); };
+    window.addEventListener('petals-auth-change', changed);
+    return () => window.removeEventListener('petals-auth-change', changed);
   }, []);
 
   async function handleAuthSubmit(e: FormEvent) {
@@ -138,7 +142,7 @@ export function CustomerAccountPage({
         setNotice('Check your email inbox to verify your account, then sign in.');
       } else {
         const {error: err} = await supabase.auth.resetPasswordForEmail(email.trim(), {
-          redirectTo: `${window.location.origin}`,
+          redirectTo: `${window.location.origin}/reset-password`,
         });
         if (err) throw err;
         setNotice(
@@ -232,7 +236,7 @@ export function CustomerAccountPage({
               }}
               className={`py-2 rounded-lg transition ${tab === 'reset' ? 'bg-white text-[#1F1A16] shadow-xs' : 'text-[#6B5D4D]'}`}
             >
-              Set Password
+              Forgot Password
             </button>
           </div>
 
@@ -258,6 +262,7 @@ export function CustomerAccountPage({
             </div>
           )}
 
+          {tab !== 'reset' && <div className="mb-5"><SocialSignIn options={authOptions} onError={setError} /></div>}
           <form onSubmit={handleAuthSubmit} className="space-y-4">
             {tab === 'register' && (
               <>
@@ -339,6 +344,7 @@ export function CustomerAccountPage({
   }
 
   return (
+    <Authenticator enabled={authOptions.authenticator}>
     <section className="max-w-5xl mx-auto px-4 py-10 space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4D9C8] pb-5">
         <div>
@@ -440,5 +446,6 @@ export function CustomerAccountPage({
         </div>
       </div>
     </section>
+    </Authenticator>
   );
 }

@@ -16,6 +16,11 @@ import {
   Trash2,
   Users,
 } from 'lucide-react';
+import {SocialSignIn} from './SocialSignIn';
+import {Authenticator} from './Authenticator';
+import {Button} from '@/components/ui/button';
+import {Switch} from '@/components/ui/switch';
+import {INITIAL_AUTH_OPTIONS, type PublicAuthOptions} from '@/lib/authOptions';
 import {supabase} from '@/integrations/supabase/client';
 import {
   checkAdminAccess,
@@ -96,6 +101,7 @@ export function AdminPanel({onCatalogChanged, onClose}: AdminPanelProps) {
   const saveCmsPageFn = useServerFn(saveAdminCmsPage);
   const deleteCmsPageFn = useServerFn(deleteAdminCmsPage);
 
+  const [authOptions, setAuthOptions] = useState<PublicAuthOptions>(INITIAL_AUTH_OPTIONS);
   const [checking, setChecking] = useState(true);
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -167,15 +173,15 @@ export function AdminPanel({onCatalogChanged, onClose}: AdminPanelProps) {
     setError('');
     try {
       const {
-        data: {session},
-      } = await supabase.auth.getSession();
-      if (!session?.user) {
+        data: {user},
+      } = await supabase.auth.getUser();
+      if (!user) {
         setSignedInEmail(null);
         setIsAdmin(false);
         setChecking(false);
         return;
       }
-      setSignedInEmail(session.user.email ?? null);
+      setSignedInEmail(user.email ?? null);
       const access = await checkAdminFn();
       setIsAdmin(access.isAdmin);
       if (access.isAdmin) {
@@ -201,6 +207,10 @@ export function AdminPanel({onCatalogChanged, onClose}: AdminPanelProps) {
 
   useEffect(() => {
     void refreshAdmin();
+    void fetch('/api/storefront/config').then(r => r.json()).then(cfg => { if (cfg.auth) setAuthOptions(cfg.auth); });
+    const changed = () => { void refreshAdmin(); };
+    window.addEventListener('petals-auth-change', changed);
+    return () => window.removeEventListener('petals-auth-change', changed);
   }, []);
 
   async function handleAdminSignIn(e: FormEvent) {
@@ -407,6 +417,7 @@ export function AdminPanel({onCatalogChanged, onClose}: AdminPanelProps) {
               {error}
             </div>
           )}
+          <div className="mb-5"><SocialSignIn options={authOptions} admin onError={setError} /></div>
           <form onSubmit={handleAdminSignIn} className="space-y-4">
             <input
               type="email"
@@ -431,6 +442,7 @@ export function AdminPanel({onCatalogChanged, onClose}: AdminPanelProps) {
               Sign In to Admin
             </button>
           </form>
+          <Button asChild variant="link" className="w-full mt-2"><a href="/reset-password">Forgot password?</a></Button>
           <button
             type="button"
             onClick={onClose}
@@ -445,6 +457,7 @@ export function AdminPanel({onCatalogChanged, onClose}: AdminPanelProps) {
 
   if (!isAdmin) {
     return (
+      <Authenticator enabled={false}>
       <section className="max-w-lg mx-auto px-4 py-12">
         <div className="bg-white border border-[#E4D9C8] rounded-2xl p-6 text-center space-y-4">
           <Lock className="w-8 h-8 text-[#8A5A1E] mx-auto" />
@@ -474,6 +487,7 @@ export function AdminPanel({onCatalogChanged, onClose}: AdminPanelProps) {
           </div>
         </div>
       </section>
+      </Authenticator>
     );
   }
 
@@ -1145,6 +1159,19 @@ export function AdminPanel({onCatalogChanged, onClose}: AdminPanelProps) {
           className="bg-white border border-[#E4D9C8] rounded-2xl p-6 space-y-4 max-w-2xl"
         >
           <h2 className="font-medium text-sm text-[#1F1A16]">Storefront Configuration</h2>
+          <fieldset className="space-y-3 border-b border-border pb-4 text-foreground">
+            <legend className="font-medium text-sm mb-3">Login &amp; Security</legend>
+            {([
+              ['googleLoginEnabled', 'Show Google sign-in'],
+              ['microsoftLoginEnabled', 'Show Microsoft sign-in'],
+              ['lovableLoginEnabled', 'Show Lovable sign-in'],
+              ['oidcLoginEnabled', 'Show company SSO (OIDC)'],
+              ['allowAdminSso', 'Show social sign-in on admin login'],
+              ['authenticatorAppEnabled', 'Allow optional authenticator setup'],
+            ] as const).map(([key, label]) => <label key={key} className="flex items-center justify-between gap-4 text-sm">
+              {label}<Switch checked={Boolean(settings.auth[key])} onCheckedChange={checked => setSettings({...settings, auth: {...settings.auth, [key]: checked}})} />
+            </label>)}
+          </fieldset>
           <div>
             <label className="block text-xs font-medium text-[#4A3E32] mb-1">
               Website Name (Updates Navbar, Footer, Policies &amp; Browser Title Across All Pages)

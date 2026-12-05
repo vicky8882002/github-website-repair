@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Authentication architecture
+- Share social-provider visibility through a public boolean-only projection of saved auth settings; never publish provider credentials or admin email lists.
+- Use managed Cloud OAuth for social providers and the custom OIDC identifier for company SSO; return through the public account page before restoring an admin destination.
+- Use Cloud Auth's TOTP lifecycle for optional authenticators and require a verified challenge for enrolled accounts, even when new enrollment is hidden.
+- Password recovery links land on the public reset-password page; typed email codes require managed custom auth-email templates and a verified sender domain.

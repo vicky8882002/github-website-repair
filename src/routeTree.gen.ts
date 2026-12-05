@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as LoginAdminRouteImport } from './routes/login-admin'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ApiCmsPagesRouteImport } from './routes/api/cms-pages'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as ApiOrdersRouteImport } from './routes/api/orders'
@@ -27,9 +29,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginAdminRoute = LoginAdminRouteImport.update({
   id: '/login-admin',
   path: '/login-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiCmsPagesRoute = ApiCmsPagesRouteImport.update({
@@ -87,7 +99,9 @@ const ApiProductsIdReviewsRoute = ApiProductsIdReviewsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/login-admin': typeof LoginAdminRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/api/cms-pages': typeof ApiCmsPagesRoute
   '/api/contact': typeof ApiContactRoute
   '/api/orders': typeof ApiOrdersRouteWithChildren
@@ -101,7 +115,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/login-admin': typeof LoginAdminRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/api/cms-pages': typeof ApiCmsPagesRoute
   '/api/contact': typeof ApiContactRoute
   '/api/orders': typeof ApiOrdersRouteWithChildren
@@ -116,7 +132,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/login-admin': typeof LoginAdminRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/api/cms-pages': typeof ApiCmsPagesRoute
   '/api/contact': typeof ApiContactRoute
   '/api/orders': typeof ApiOrdersRouteWithChildren
@@ -132,7 +150,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/account'
     | '/login-admin'
+    | '/reset-password'
     | '/api/cms-pages'
     | '/api/contact'
     | '/api/orders'
@@ -146,7 +166,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/account'
     | '/login-admin'
+    | '/reset-password'
     | '/api/cms-pages'
     | '/api/contact'
     | '/api/orders'
@@ -160,7 +182,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/account'
     | '/login-admin'
+    | '/reset-password'
     | '/api/cms-pages'
     | '/api/contact'
     | '/api/orders'
@@ -175,7 +199,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRoute
   LoginAdminRoute: typeof LoginAdminRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ApiCmsPagesRoute: typeof ApiCmsPagesRoute
   ApiContactRoute: typeof ApiContactRoute
   ApiOrdersRoute: typeof ApiOrdersRouteWithChildren
@@ -195,11 +221,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login-admin': {
       id: '/login-admin'
       path: '/login-admin'
       fullPath: '/login-admin'
       preLoaderRoute: typeof LoginAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/cms-pages': {
@@ -301,7 +341,9 @@ const ApiProductsRouteWithChildren = ApiProductsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRoute,
   LoginAdminRoute: LoginAdminRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ApiCmsPagesRoute: ApiCmsPagesRoute,
   ApiContactRoute: ApiContactRoute,
   ApiOrdersRoute: ApiOrdersRouteWithChildren,

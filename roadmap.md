@@ -17,3 +17,11 @@
 - [x] CMS Posts & Pages manager in Admin + public API
 - [x] Bulk CSV Export for Products in Admin
 - [x] Verify build, tests, and browser rendering end-to-end
+
+## Restore Authentication Options
+- [ ] Restore Google, Microsoft, and Lovable sign-in with admin visibility switches
+- [ ] Add custom OIDC SSO option (requires owner's provider configuration)
+- [ ] Restore optional authenticator enrollment and login verification
+- [ ] Repair password recovery and add emailed-code recovery when sender setup allows it
+- [ ] Verify authentication controls, tests, and preview
+- [ ] Enable real administrator access and changeable credentials (requested demo/demo; blocked by minimum password length and missing owner email)

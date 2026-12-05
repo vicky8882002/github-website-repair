@@ -1,4 +1,5 @@
 import {createFileRoute} from '@tanstack/react-router';
+import {publicAuthOptions} from '@/lib/authOptions';
 import {computeFestivalRuntime} from '@/lib/storeDefaults';
 
 export const Route = createFileRoute('/api/storefront/config')({
@@ -20,6 +21,7 @@ export const Route = createFileRoute('/api/storefront/config')({
           storeName: settings.storeName ?? 'Petals Crystal Store',
           brandLogoUrl: settings.brandLogoUrl ?? '',
           reviewsEnabled: settings.reviewsEnabled ?? true,
+          auth: publicAuthOptions(settings.auth),
           currency: settings.currency,
           gateways: settings.gateways
             .filter((g) => g.enabled)

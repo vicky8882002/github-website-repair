@@ -93,11 +93,13 @@ export const DEFAULT_GATEWAYS: GatewaySetting[] = [
 ];
 
 export const DEFAULT_AUTH_CONFIG: AuthSecurityConfig = {
-  googleLoginEnabled: false,
-  microsoftLoginEnabled: false,
-  allowAdminSso: false,
+  googleLoginEnabled: true,
+  microsoftLoginEnabled: true,
+  lovableLoginEnabled: true,
+  oidcLoginEnabled: false,
+  allowAdminSso: true,
   allowedAdminEmails: [],
-  authenticatorAppEnabled: false,
+  authenticatorAppEnabled: true,
   requireAuthenticatorForAdmin: false,
   otpTemplate: {
     subject: 'Your Petals Crystal Store Verification Code',

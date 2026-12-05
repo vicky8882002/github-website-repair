@@ -261,6 +261,8 @@ export interface OtpEmailTemplate {
 export interface AuthSecurityConfig {
   googleLoginEnabled: boolean;
   microsoftLoginEnabled: boolean;
+  lovableLoginEnabled?: boolean;
+  oidcLoginEnabled?: boolean;
   allowAdminSso: boolean;
   allowedAdminEmails: string[];
   authenticatorAppEnabled: boolean;

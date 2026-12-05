@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useState} from 'react';
+import {supabase} from '@/integrations/supabase/client';
 import {createFileRoute} from '@tanstack/react-router';
 import {AboutUsPage} from '@/components/store/AboutUsPage';
 import {AdminPanel} from '@/components/store/AdminPanel';
@@ -80,6 +81,16 @@ function PetalsStoreApp() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [customerProfile, setCustomerProfile] = useState<CustomerProfile | null>(null);
+
+  useEffect(() => {
+    const refreshIdentity = async () => {
+      const {data: {user}} = await supabase.auth.getUser();
+      setCustomerProfile(user ? {id: user.id, name: String(user.user_metadata['name'] ?? user.email?.split('@')[0] ?? 'Devotee'), email: user.email ?? '', phone: '', createdAt: user.created_at} : null);
+    };
+    void refreshIdentity();
+    window.addEventListener('petals-auth-change', refreshIdentity);
+    return () => window.removeEventListener('petals-auth-change', refreshIdentity);
+  }, []);
 
   // Hydrate persisted cart & currency on client only
   useEffect(() => {
