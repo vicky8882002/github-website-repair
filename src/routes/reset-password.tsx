@@ -22,7 +22,10 @@ function ResetPassword() {
   const [error, setError] = useState('');
   useEffect(() => {
     const hash = new URLSearchParams(window.location.hash.slice(1));
-    if (hash.get('type') === 'recovery') setRecovery(true);
+    if (['recovery', 'invite'].includes(hash.get('type') ?? '')) setRecovery(true);
+    const recovered = () => setRecovery(true);
+    window.addEventListener('petals-password-recovery', recovered);
+    return () => window.removeEventListener('petals-password-recovery', recovered);
   }, []);
   async function submit(event: FormEvent) {
     event.preventDefault(); setBusy(true); setError(''); setNotice('');

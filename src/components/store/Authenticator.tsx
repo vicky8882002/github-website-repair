@@ -1,3 +1,4 @@
+import {ChangePassword} from './ChangePassword';
 import {useEffect, useState, type FormEvent, type ReactNode} from 'react';
 import {supabase} from '@/integrations/supabase/client';
 import {Button} from '@/components/ui/button';
@@ -62,6 +63,6 @@ export function Authenticator({enabled, children}: {enabled: boolean; children: 
       </form> : factorId ? <Button variant="outline" disabled={busy} onClick={() => void remove()}>Disable authenticator</Button>
         : enabled && <Button variant="outline" disabled={busy} onClick={() => void enroll()}>Set up authenticator</Button>}
     </section>}
-    {!challenge && !error && children}
+    {!challenge && !error && <><section className="mx-auto max-w-lg p-6"><ChangePassword /></section>{children}</>}
   </>;
 }

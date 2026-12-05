@@ -2,6 +2,7 @@ import {createServerFn} from '@tanstack/react-start';
 import type {SupabaseClient} from '@supabase/supabase-js';
 import type {Database} from '@/integrations/supabase/types';
 import {requireSupabaseAuth} from '@/integrations/supabase/auth-middleware';
+import {needsAuthenticator} from '@/lib/authOptions';
 import {validateOrderPhone} from '@/lib/phoneValidation';
 import type {
   CurrencyCode,
@@ -15,13 +16,18 @@ import type {
 } from '@/lib/storeTypes';
 import {slugify} from '@/lib/storeTypes';
 
-async function assertAdmin(supabase: SupabaseClient<Database>, userId: string): Promise<void> {
+async function assertAdmin(supabase: SupabaseClient<Database>, userId: string, assurance: unknown): Promise<void> {
   const {data: isAdmin, error} = await supabase.rpc('has_role', {
     _user_id: userId,
     _role: 'admin',
   });
   if (error || !isAdmin) {
     throw new Error('Admin access required.');
+  }
+  const {data: {user}, error: userError} = await supabase.auth.getUser();
+  if (userError || !user) throw new Error('Please sign in again.');
+  if (needsAuthenticator(Boolean(user.factors?.some(f => f.status === 'verified')), assurance)) {
+    throw new Error('Verify your authenticator code to access admin data.');
   }
 }
 
@@ -38,7 +44,7 @@ export const checkAdminAccess = createServerFn({method: 'GET'})
 export const getAdminDashboardData = createServerFn({method: 'GET'})
   .middleware([requireSupabaseAuth])
   .handler(async ({context}) => {
-    await assertAdmin(context.supabase, context.userId);
+    await assertAdmin(context.supabase, context.userId, context.claims['aal']);
     const {supabaseAdmin} = await import('@/integrations/supabase/client.server');
     const {mapOrderRow, mapProductRow, mergeStoreSettings} = await import('@/lib/storeDb.server');
 
@@ -144,7 +150,7 @@ export const saveAdminProduct = createServerFn({method: 'POST'})
     }) => input,
   )
   .handler(async ({data, context}) => {
-    await assertAdmin(context.supabase, context.userId);
+    await assertAdmin(context.supabase, context.userId, context.claims['aal']);
     const {supabaseAdmin} = await import('@/integrations/supabase/client.server');
     const {mapProductRow} = await import('@/lib/storeDb.server');
 
@@ -190,7 +196,7 @@ export const deleteAdminProduct = createServerFn({method: 'POST'})
   .middleware([requireSupabaseAuth])
   .inputValidator((input: {id: string}) => input)
   .handler(async ({data, context}) => {
-    await assertAdmin(context.supabase, context.userId);
+    await assertAdmin(context.supabase, context.userId, context.claims['aal']);
     const {supabaseAdmin} = await import('@/integrations/supabase/client.server');
     const {error} = await supabaseAdmin.from('products').delete().eq('id', data.id);
     if (error) throw new Error(error.message);
@@ -201,7 +207,7 @@ export const toggleAdminCustomerDisabled = createServerFn({method: 'POST'})
   .middleware([requireSupabaseAuth])
   .inputValidator((input: {id: string; disabled: boolean}) => input)
   .handler(async ({data, context}) => {
-    await assertAdmin(context.supabase, context.userId);
+    await assertAdmin(context.supabase, context.userId, context.claims['aal']);
     const {supabaseAdmin} = await import('@/integrations/supabase/client.server');
     const {error} = await supabaseAdmin
       .from('profiles')
@@ -231,7 +237,7 @@ export const createManualAdminOrder = createServerFn({method: 'POST'})
     }) => input,
   )
   .handler(async ({data, context}) => {
-    await assertAdmin(context.supabase, context.userId);
+    await assertAdmin(context.supabase, context.userId, context.claims['aal']);
     const phoneCheck = validateOrderPhone(data.phone);
     if (!phoneCheck.valid) {
       throw new Error(phoneCheck.error || 'Invalid phone number.');
@@ -310,7 +316,7 @@ export const saveAdminCoupon = createServerFn({method: 'POST'})
     }) => input,
   )
   .handler(async ({data, context}) => {
-    await assertAdmin(context.supabase, context.userId);
+    await assertAdmin(context.supabase, context.userId, context.claims['aal']);
     const code = data.code.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
     if (code.length < 3) throw new Error('Coupon code must be at least 3 characters.');
     const {supabaseAdmin} = await import('@/integrations/supabase/client.server');
@@ -334,7 +340,7 @@ export const deleteAdminCoupon = createServerFn({method: 'POST'})
   .middleware([requireSupabaseAuth])
   .inputValidator((input: {id: string}) => input)
   .handler(async ({data, context}) => {
-    await assertAdmin(context.supabase, context.userId);
+    await assertAdmin(context.supabase, context.userId, context.claims['aal']);
     const {supabaseAdmin} = await import('@/integrations/supabase/client.server');
     const {error} = await supabaseAdmin.from('coupons').delete().eq('id', data.id);
     if (error) throw new Error(error.message);
@@ -355,7 +361,7 @@ export const saveAdminCmsPage = createServerFn({method: 'POST'})
     }) => input,
   )
   .handler(async ({data, context}) => {
-    await assertAdmin(context.supabase, context.userId);
+    await assertAdmin(context.supabase, context.userId, context.claims['aal']);
     const {supabaseAdmin} = await import('@/integrations/supabase/client.server');
     const slug = slugify(data.slug?.trim() || data.title);
     if (!slug) throw new Error('Title is required.');
@@ -379,7 +385,7 @@ export const deleteAdminCmsPage = createServerFn({method: 'POST'})
   .middleware([requireSupabaseAuth])
   .inputValidator((input: {id: string}) => input)
   .handler(async ({data, context}) => {
-    await assertAdmin(context.supabase, context.userId);
+    await assertAdmin(context.supabase, context.userId, context.claims['aal']);
     const {supabaseAdmin} = await import('@/integrations/supabase/client.server');
     const {error} = await supabaseAdmin.from('cms_pages').delete().eq('id', data.id);
     if (error) throw new Error(error.message);
@@ -390,7 +396,7 @@ export const updateAdminOrderStatus = createServerFn({method: 'POST'})
   .middleware([requireSupabaseAuth])
   .inputValidator((input: {id: string; status: OrderStatus}) => input)
   .handler(async ({data, context}) => {
-    await assertAdmin(context.supabase, context.userId);
+    await assertAdmin(context.supabase, context.userId, context.claims['aal']);
     const {supabaseAdmin} = await import('@/integrations/supabase/client.server');
     const {mapOrderRow} = await import('@/lib/storeDb.server');
     const {data: updated, error} = await supabaseAdmin
@@ -407,7 +413,7 @@ export const saveAdminSettings = createServerFn({method: 'POST'})
   .middleware([requireSupabaseAuth])
   .inputValidator((input: {settings: StoreSettings}) => input)
   .handler(async ({data, context}) => {
-    await assertAdmin(context.supabase, context.userId);
+    await assertAdmin(context.supabase, context.userId, context.claims['aal']);
     const {supabaseAdmin} = await import('@/integrations/supabase/client.server');
     const {error} = await supabaseAdmin.from('store_settings').upsert(
       {

@@ -496,6 +496,7 @@ export function AdminPanel({onCatalogChanged, onClose}: AdminPanelProps) {
     .reduce((sum, o) => sum + o.totalAmount, 0);
 
   return (
+    <Authenticator enabled={authOptions.authenticator}>
     <section className="max-w-7xl mx-auto px-4 py-8 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4D9C8] pb-4">
         <div>
@@ -1279,5 +1280,6 @@ export function AdminPanel({onCatalogChanged, onClose}: AdminPanelProps) {
         </form>
       )}
     </section>
+    </Authenticator>
   );
 }

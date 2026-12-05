@@ -24,4 +24,4 @@
 - [ ] Restore optional authenticator enrollment and login verification
 - [ ] Repair password recovery and add emailed-code recovery when sender setup allows it
 - [ ] Verify authentication controls, tests, and preview
-- [ ] Enable real administrator access and changeable credentials (requested demo/demo; blocked by minimum password length and missing owner email)
+- [x] Enable real administrator access and changeable credentials (invitation sent to requested owner; demo/demo rejected by password requirements)

@@ -23,3 +23,7 @@ export function visibleProviders(options: PublicAuthOptions, admin = false): Sig
   if (admin && !options.adminSso) return [];
   return (['google', 'microsoft', 'lovable', 'oidc'] as const).filter(provider => options[provider]);
 }
+
+export function needsAuthenticator(verifiedFactor: boolean, assurance: unknown): boolean {
+  return verifiedFactor && assurance !== 'aal2';
+}

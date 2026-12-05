@@ -137,6 +137,10 @@ function RootComponent() {
   const router = useRouter();
   useEffect(() => {
     const {data: listener} = supabase.auth.onAuthStateChange(event => {
+      if (event === 'PASSWORD_RECOVERY') {
+        window.dispatchEvent(new Event('petals-password-recovery'));
+        return;
+      }
       if (!['SIGNED_IN', 'SIGNED_OUT', 'USER_UPDATED', 'MFA_CHALLENGE_VERIFIED'].includes(event)) return;
       setTimeout(() => {
         window.dispatchEvent(new Event('petals-auth-change'));
