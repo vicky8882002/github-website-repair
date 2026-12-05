@@ -36,14 +36,17 @@ export function createPublicSupabaseClient() {
 
 type ProductRow = Database['public']['Tables']['products']['Row'];
 type ReviewRow = Database['public']['Tables']['product_reviews']['Row'];
+type PublicReviewRow = Pick<
+  ReviewRow,
+  'id' | 'product_id' | 'customer_name' | 'rating' | 'title' | 'comment' | 'verified_devotee' | 'created_at'
+>;
 type OrderRow = Database['public']['Tables']['orders']['Row'];
 
-export function mapReviewRow(row: ReviewRow): ProductReview {
+export function mapReviewRow(row: PublicReviewRow): ProductReview {
   return {
     id: row.id,
     productId: row.product_id,
     customerName: row.customer_name,
-    customerEmail: row.customer_email,
     rating: row.rating,
     title: row.title,
     comment: row.comment,

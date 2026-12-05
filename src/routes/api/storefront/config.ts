@@ -5,11 +5,9 @@ export const Route = createFileRoute('/api/storefront/config')({
   server: {
     handlers: {
       GET: async () => {
-        const {createPublicSupabaseClient, mergeStoreSettings} = await import(
-          '@/lib/storeDb.server'
-        );
-        const supabase = createPublicSupabaseClient();
-        const {data} = await supabase
+        const {supabaseAdmin} = await import('@/integrations/supabase/client.server');
+        const {mergeStoreSettings} = await import('@/lib/storeDb.server');
+        const {data} = await supabaseAdmin
           .from('store_settings')
           .select('*')
           .eq('id', 1)

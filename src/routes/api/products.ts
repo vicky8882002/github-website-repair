@@ -4,6 +4,7 @@ export const Route = createFileRoute('/api/products')({
   server: {
     handlers: {
       GET: async ({request}) => {
+        const {supabaseAdmin} = await import('@/integrations/supabase/client.server');
         const {createPublicSupabaseClient, mapProductRow, mapReviewRow} = await import(
           '@/lib/storeDb.server'
         );
@@ -28,9 +29,9 @@ export const Route = createFileRoute('/api/products')({
           return Response.json({error: 'Failed to load products'}, {status: 500});
         }
 
-        const {data: reviewRows} = await supabase
+        const {data: reviewRows} = await supabaseAdmin
           .from('product_reviews')
-          .select('*')
+          .select('id, product_id, customer_name, rating, title, comment, verified_devotee, created_at')
           .order('created_at', {ascending: false});
 
         const reviewsByProduct = new Map<string, ReturnType<typeof mapReviewRow>[]>();

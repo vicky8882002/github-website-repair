@@ -15,6 +15,13 @@
       "when": 1796498051085,
       "tag": "0001_add_coupons_and_cms_pages",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796499460370,
+      "tag": "0002_restrict_store_settings_and_reviews_rls",
+      "breakpoints": true
     }
   ]
 }

@@ -4,11 +4,11 @@ export const Route = createFileRoute('/api/products/$id/reviews')({
   server: {
     handlers: {
       GET: async ({params}) => {
-        const {createPublicSupabaseClient, mapReviewRow} = await import('@/lib/storeDb.server');
-        const supabase = createPublicSupabaseClient();
-        const {data, error} = await supabase
+        const {supabaseAdmin} = await import('@/integrations/supabase/client.server');
+        const {mapReviewRow} = await import('@/lib/storeDb.server');
+        const {data, error} = await supabaseAdmin
           .from('product_reviews')
-          .select('*')
+          .select('id, product_id, customer_name, rating, title, comment, verified_devotee, created_at')
           .eq('product_id', params.id)
           .order('created_at', {ascending: false});
 
@@ -36,9 +36,9 @@ export const Route = createFileRoute('/api/products/$id/reviews')({
           );
         }
 
-        const {createPublicSupabaseClient, mapReviewRow} = await import('@/lib/storeDb.server');
-        const supabase = createPublicSupabaseClient();
-        const {data, error} = await supabase
+        const {supabaseAdmin} = await import('@/integrations/supabase/client.server');
+        const {mapReviewRow} = await import('@/lib/storeDb.server');
+        const {data, error} = await supabaseAdmin
           .from('product_reviews')
           .insert({
             product_id: params.id,
@@ -49,7 +49,7 @@ export const Route = createFileRoute('/api/products/$id/reviews')({
             comment: comment.slice(0, 1500),
             verified_devotee: false,
           })
-          .select('*')
+          .select('id, product_id, customer_name, rating, title, comment, verified_devotee, created_at')
           .single();
 
         if (error || !data) {
