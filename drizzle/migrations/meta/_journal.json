@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796497606248,
+      "tag": "0000_create_petals_crystal_store_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796498051085,
+      "tag": "0001_add_coupons_and_cms_pages",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "source": "github",
+  "repository": "https://github.com/vicky8882002/Crystal-and-Devotional-Node-website/",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "React 19 + Express (server.ts) + Tailwind v4 storefront and admin panel",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schema",
+      "source": "data/store.json (StoreDatabase) + php-website/schema.sql",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "records",
+      "source": "data/store.json runtime data (not committed in repo)",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Request existing product, order, and customer CSV/JSON exports from user"
+    },
+    {
+      "capability": "auth_identities",
+      "source": "Custom salted password + TOTP + Google/Microsoft OAuth in server.ts",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Verify imported customer first-login flow once customer export is supplied; grant admin role to owner account"
+    },
+    {
+      "capability": "authorization",
+      "source": "ADMIN_PASSCODE + adminUsers roles in server.ts",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Assign admin role in user_roles once owner creates their account"
+    },
+    {
+      "capability": "uploaded_files",
+      "source": "Local /uploads directory + bundled src/assets/images/*",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "All 11 bundled storefront images served from public/images/"
+    },
+    {
+      "capability": "external_providers",
+      "source": "Indian Payment Gateways (Razorpay, Cashfree, PhonePe, Paytm, PayU, Instamojo), Shiprocket courier API, SMTP email",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Preserve gateway/Shiprocket settings and server routes; request provider credentials securely before live verification"
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "/api/storefront/config, /api/products, /api/categories, /api/orders, /api/orders/track, /api/contact, /api/shipping/serviceability, /api/notifications/subscribe",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "callbacks",
+      "source": "/auth/google/callback, /auth/microsoft/callback",
+      "outcome": "replace",
+      "status": "verified",
+      "next_action": "Replaced by Lovable Cloud Auth flows"
+    },
+    {
+      "capability": "webhooks",
+      "source": "None detected in source",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schedules",
+      "source": "None detected in source",
+      "outcome": "not_applicable",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "secrets",
+      "source": "RAZORPAY_*, CASHFREE_*, PHONEPE_*, PAYTM_*, PAYU_*, INSTAMOJO_*, SHIPROCKET_*, SMTP_*",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Request only needed provider keys securely before live verification; auth/session secrets replaced by Lovable Cloud"
+    },
+    {
+      "capability": "cutover",
+      "source": "Express server.ts -> Lovable Cloud + TanStack Start",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Publish app and connect custom domain if applicable"
+    },
+    {
+      "capability": "verification",
+      "source": "Storefront, product detail, cart/checkout, order tracking, contact, customer account, admin panel",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "Live payment gateway and Shiprocket verification pending provider credentials"
+    }
+  ]
+}

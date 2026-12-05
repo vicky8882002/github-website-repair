@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LoginAdminRouteImport } from './routes/login-admin'
+import { Route as ApiCmsPagesRouteImport } from './routes/api/cms-pages'
+import { Route as ApiContactRouteImport } from './routes/api/contact'
+import { Route as ApiOrdersRouteImport } from './routes/api/orders'
+import { Route as ApiProductsRouteImport } from './routes/api/products'
+import { Route as ApiCouponsValidateRouteImport } from './routes/api/coupons/validate'
+import { Route as ApiNotificationsSubscribeRouteImport } from './routes/api/notifications/subscribe'
+import { Route as ApiOrdersTrackRouteImport } from './routes/api/orders/track'
+import { Route as ApiShippingServiceabilityRouteImport } from './routes/api/shipping/serviceability'
+import { Route as ApiStorefrontConfigRouteImport } from './routes/api/storefront/config'
+import { Route as ApiProductsIdReviewsRouteImport } from './routes/api/products/$id/reviews'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginAdminRoute = LoginAdminRouteImport.update({
+  id: '/login-admin',
+  path: '/login-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCmsPagesRoute = ApiCmsPagesRouteImport.update({
+  id: '/api/cms-pages',
+  path: '/api/cms-pages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiContactRoute = ApiContactRouteImport.update({
+  id: '/api/contact',
+  path: '/api/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiOrdersRoute = ApiOrdersRouteImport.update({
+  id: '/api/orders',
+  path: '/api/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProductsRoute = ApiProductsRouteImport.update({
+  id: '/api/products',
+  path: '/api/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCouponsValidateRoute = ApiCouponsValidateRouteImport.update({
+  id: '/api/coupons/validate',
+  path: '/api/coupons/validate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiNotificationsSubscribeRoute =
+  ApiNotificationsSubscribeRouteImport.update({
+    id: '/api/notifications/subscribe',
+    path: '/api/notifications/subscribe',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiOrdersTrackRoute = ApiOrdersTrackRouteImport.update({
+  id: '/track',
+  path: '/track',
+  getParentRoute: () => ApiOrdersRoute,
+} as any)
+const ApiShippingServiceabilityRoute =
+  ApiShippingServiceabilityRouteImport.update({
+    id: '/api/shipping/serviceability',
+    path: '/api/shipping/serviceability',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiStorefrontConfigRoute = ApiStorefrontConfigRouteImport.update({
+  id: '/api/storefront/config',
+  path: '/api/storefront/config',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProductsIdReviewsRoute = ApiProductsIdReviewsRouteImport.update({
+  id: '/$id/reviews',
+  path: '/$id/reviews',
+  getParentRoute: () => ApiProductsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login-admin': typeof LoginAdminRoute
+  '/api/cms-pages': typeof ApiCmsPagesRoute
+  '/api/contact': typeof ApiContactRoute
+  '/api/orders': typeof ApiOrdersRouteWithChildren
+  '/api/products': typeof ApiProductsRouteWithChildren
+  '/api/coupons/validate': typeof ApiCouponsValidateRoute
+  '/api/notifications/subscribe': typeof ApiNotificationsSubscribeRoute
+  '/api/orders/track': typeof ApiOrdersTrackRoute
+  '/api/shipping/serviceability': typeof ApiShippingServiceabilityRoute
+  '/api/storefront/config': typeof ApiStorefrontConfigRoute
+  '/api/products/$id/reviews': typeof ApiProductsIdReviewsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login-admin': typeof LoginAdminRoute
+  '/api/cms-pages': typeof ApiCmsPagesRoute
+  '/api/contact': typeof ApiContactRoute
+  '/api/orders': typeof ApiOrdersRouteWithChildren
+  '/api/products': typeof ApiProductsRouteWithChildren
+  '/api/coupons/validate': typeof ApiCouponsValidateRoute
+  '/api/notifications/subscribe': typeof ApiNotificationsSubscribeRoute
+  '/api/orders/track': typeof ApiOrdersTrackRoute
+  '/api/shipping/serviceability': typeof ApiShippingServiceabilityRoute
+  '/api/storefront/config': typeof ApiStorefrontConfigRoute
+  '/api/products/$id/reviews': typeof ApiProductsIdReviewsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/login-admin': typeof LoginAdminRoute
+  '/api/cms-pages': typeof ApiCmsPagesRoute
+  '/api/contact': typeof ApiContactRoute
+  '/api/orders': typeof ApiOrdersRouteWithChildren
+  '/api/products': typeof ApiProductsRouteWithChildren
+  '/api/coupons/validate': typeof ApiCouponsValidateRoute
+  '/api/notifications/subscribe': typeof ApiNotificationsSubscribeRoute
+  '/api/orders/track': typeof ApiOrdersTrackRoute
+  '/api/shipping/serviceability': typeof ApiShippingServiceabilityRoute
+  '/api/storefront/config': typeof ApiStorefrontConfigRoute
+  '/api/products/$id/reviews': typeof ApiProductsIdReviewsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login-admin'
+    | '/api/cms-pages'
+    | '/api/contact'
+    | '/api/orders'
+    | '/api/products'
+    | '/api/coupons/validate'
+    | '/api/notifications/subscribe'
+    | '/api/orders/track'
+    | '/api/shipping/serviceability'
+    | '/api/storefront/config'
+    | '/api/products/$id/reviews'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login-admin'
+    | '/api/cms-pages'
+    | '/api/contact'
+    | '/api/orders'
+    | '/api/products'
+    | '/api/coupons/validate'
+    | '/api/notifications/subscribe'
+    | '/api/orders/track'
+    | '/api/shipping/serviceability'
+    | '/api/storefront/config'
+    | '/api/products/$id/reviews'
+  id:
+    | '__root__'
+    | '/'
+    | '/login-admin'
+    | '/api/cms-pages'
+    | '/api/contact'
+    | '/api/orders'
+    | '/api/products'
+    | '/api/coupons/validate'
+    | '/api/notifications/subscribe'
+    | '/api/orders/track'
+    | '/api/shipping/serviceability'
+    | '/api/storefront/config'
+    | '/api/products/$id/reviews'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LoginAdminRoute: typeof LoginAdminRoute
+  ApiCmsPagesRoute: typeof ApiCmsPagesRoute
+  ApiContactRoute: typeof ApiContactRoute
+  ApiOrdersRoute: typeof ApiOrdersRouteWithChildren
+  ApiProductsRoute: typeof ApiProductsRouteWithChildren
+  ApiCouponsValidateRoute: typeof ApiCouponsValidateRoute
+  ApiNotificationsSubscribeRoute: typeof ApiNotificationsSubscribeRoute
+  ApiShippingServiceabilityRoute: typeof ApiShippingServiceabilityRoute
+  ApiStorefrontConfigRoute: typeof ApiStorefrontConfigRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,121 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login-admin': {
+      id: '/login-admin'
+      path: '/login-admin'
+      fullPath: '/login-admin'
+      preLoaderRoute: typeof LoginAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cms-pages': {
+      id: '/api/cms-pages'
+      path: '/api/cms-pages'
+      fullPath: '/api/cms-pages'
+      preLoaderRoute: typeof ApiCmsPagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/contact': {
+      id: '/api/contact'
+      path: '/api/contact'
+      fullPath: '/api/contact'
+      preLoaderRoute: typeof ApiContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/orders': {
+      id: '/api/orders'
+      path: '/api/orders'
+      fullPath: '/api/orders'
+      preLoaderRoute: typeof ApiOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/products': {
+      id: '/api/products'
+      path: '/api/products'
+      fullPath: '/api/products'
+      preLoaderRoute: typeof ApiProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/coupons/validate': {
+      id: '/api/coupons/validate'
+      path: '/api/coupons/validate'
+      fullPath: '/api/coupons/validate'
+      preLoaderRoute: typeof ApiCouponsValidateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/notifications/subscribe': {
+      id: '/api/notifications/subscribe'
+      path: '/api/notifications/subscribe'
+      fullPath: '/api/notifications/subscribe'
+      preLoaderRoute: typeof ApiNotificationsSubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/orders/track': {
+      id: '/api/orders/track'
+      path: '/track'
+      fullPath: '/api/orders/track'
+      preLoaderRoute: typeof ApiOrdersTrackRouteImport
+      parentRoute: typeof ApiOrdersRoute
+    }
+    '/api/shipping/serviceability': {
+      id: '/api/shipping/serviceability'
+      path: '/api/shipping/serviceability'
+      fullPath: '/api/shipping/serviceability'
+      preLoaderRoute: typeof ApiShippingServiceabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/storefront/config': {
+      id: '/api/storefront/config'
+      path: '/api/storefront/config'
+      fullPath: '/api/storefront/config'
+      preLoaderRoute: typeof ApiStorefrontConfigRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/products/$id/reviews': {
+      id: '/api/products/$id/reviews'
+      path: '/$id/reviews'
+      fullPath: '/api/products/$id/reviews'
+      preLoaderRoute: typeof ApiProductsIdReviewsRouteImport
+      parentRoute: typeof ApiProductsRoute
+    }
   }
 }
 
+interface ApiOrdersRouteChildren {
+  ApiOrdersTrackRoute: typeof ApiOrdersTrackRoute
+}
+
+const ApiOrdersRouteChildren: ApiOrdersRouteChildren = {
+  ApiOrdersTrackRoute: ApiOrdersTrackRoute,
+}
+
+const ApiOrdersRouteWithChildren = ApiOrdersRoute._addFileChildren(
+  ApiOrdersRouteChildren,
+)
+
+interface ApiProductsRouteChildren {
+  ApiProductsIdReviewsRoute: typeof ApiProductsIdReviewsRoute
+}
+
+const ApiProductsRouteChildren: ApiProductsRouteChildren = {
+  ApiProductsIdReviewsRoute: ApiProductsIdReviewsRoute,
+}
+
+const ApiProductsRouteWithChildren = ApiProductsRoute._addFileChildren(
+  ApiProductsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LoginAdminRoute: LoginAdminRoute,
+  ApiCmsPagesRoute: ApiCmsPagesRoute,
+  ApiContactRoute: ApiContactRoute,
+  ApiOrdersRoute: ApiOrdersRouteWithChildren,
+  ApiProductsRoute: ApiProductsRouteWithChildren,
+  ApiCouponsValidateRoute: ApiCouponsValidateRoute,
+  ApiNotificationsSubscribeRoute: ApiNotificationsSubscribeRoute,
+  ApiShippingServiceabilityRoute: ApiShippingServiceabilityRoute,
+  ApiStorefrontConfigRoute: ApiStorefrontConfigRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
