@@ -20,7 +20,7 @@ import {SocialSignIn} from './SocialSignIn';
 import {Authenticator} from './Authenticator';
 import {Button} from '@/components/ui/button';
 import {Switch} from '@/components/ui/switch';
-import {INITIAL_AUTH_OPTIONS, type PublicAuthOptions} from '@/lib/authOptions';
+import {INITIAL_AUTH_OPTIONS, publicAuthOptions, type PublicAuthOptions} from '@/lib/authOptions';
 import {supabase} from '@/integrations/supabase/client';
 import {
   checkAdminAccess,
@@ -111,6 +111,7 @@ export function AdminPanel({onCatalogChanged, onClose}: AdminPanelProps) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [savingSettings, setSavingSettings] = useState(false);
 
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
@@ -308,13 +309,19 @@ export function AdminPanel({onCatalogChanged, onClose}: AdminPanelProps) {
 
   async function handleSaveSettings(e: FormEvent) {
     e.preventDefault();
-    if (!settings) return;
+    if (!settings || savingSettings) return;
+    setSavingSettings(true);
+    setError('');
+    setNotice('');
     try {
       await saveSettingsFn({data: {settings}});
+      setAuthOptions(publicAuthOptions(settings.auth));
       setNotice('Store settings saved.');
       onCatalogChanged();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to save settings.');
+    } finally {
+      setSavingSettings(false);
     }
   }
 
@@ -1273,9 +1280,10 @@ export function AdminPanel({onCatalogChanged, onClose}: AdminPanelProps) {
           </div>
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-xl bg-[#1F1A16] text-white text-xs font-medium hover:bg-[#332B24]"
+            disabled={savingSettings}
+            className="px-5 py-2.5 rounded-xl bg-[#1F1A16] text-white text-xs font-medium hover:bg-[#332B24] disabled:opacity-50"
           >
-            Save Settings
+            {savingSettings ? 'Saving Settings…' : 'Save Settings'}
           </button>
         </form>
       )}

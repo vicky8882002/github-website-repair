@@ -19,9 +19,10 @@
 - [x] Verify build, tests, and browser rendering end-to-end
 
 ## Restore Authentication Options
-- [ ] Restore Google, Microsoft, and Lovable sign-in with admin visibility switches
-- [ ] Add custom OIDC SSO option (requires owner's provider configuration)
-- [ ] Restore optional authenticator enrollment and login verification
-- [ ] Repair password recovery and add emailed-code recovery when sender setup allows it
-- [ ] Verify authentication controls, tests, and preview
-- [x] Enable real administrator access and changeable credentials (invitation sent to requested owner; demo/demo rejected by password requirements)
+- [x] Restore Google, Microsoft, and Lovable sign-in with admin visibility switches
+- [ ] Add custom OIDC SSO later (owner deferred setup on 2026-12-06; keep the option off)
+- [x] Restore optional authenticator enrollment and login verification
+- [ ] Add typed emailed-code recovery after sender-domain setup (secure reset link sent to Yahoo; order@yadvi.com is bounce-blocked until 2027-01-04)
+- [x] Verify authentication controls, tests, and preview
+- [x] Enable real administrator access and changeable credentials (demo/demo rejected by password requirements)
+- [x] Replace the bounced administrator address with vicky_8882002@yahoo.com and send its secure setup link
